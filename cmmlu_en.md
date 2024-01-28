@@ -1,4 +1,4 @@
-## Inference Script for CMMLU
+## Inference Script for CMMLU（待更新）
 This project tested the performance of the relevant models on [the CMMLU benchmark](https://github.com/haonan-li/CMMLU) dataset. The test set consists of 11K multiple-choice questions covering 67 subjects.
 
 In the following, we will introduce the prediction method for the CMMLU dataset.

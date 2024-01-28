@@ -1,4 +1,4 @@
-## 使用transformers进行推理
+## 使用transformers进行推理（待更新）
 
 我们提供了命令行和Web图形界面两种方式使用原生Transformers进行推理。
 

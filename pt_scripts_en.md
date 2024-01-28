@@ -1,4 +1,4 @@
-## Pre-training Scripts
+## Pre-training Scripts（待更新）
 
 ### ⚠️Important Reminder⚠️
 

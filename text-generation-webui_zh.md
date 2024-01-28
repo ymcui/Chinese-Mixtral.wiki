@@ -1,4 +1,4 @@
-## 使用text-generation-webui进行推理
+## 使用text-generation-webui进行推理（待更新）
 
 用于运行大模型(如LLaMA, lama.cpp等)的gradio web UI。
 

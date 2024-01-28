@@ -1,4 +1,4 @@
-## C-Eval推理脚本
+## C-Eval推理脚本（待更新）
 
 本项目在[C-Eval评测数据集](https://cevalbenchmark.com)上测试了相关模型效果，其中测试集包含12.3K个选择题，涵盖52个学科。
 

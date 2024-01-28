@@ -1,4 +1,4 @@
-## Inference Script for C-Eval
+## Inference Script for C-Eval（待更新）
 
 This project tested the performance of the relevant models on the [C-Eval benchmark](https://cevalbenchmark.com) dataset. The test set consists of 12.3K multiple-choice questions covering 52 subjects. 
 

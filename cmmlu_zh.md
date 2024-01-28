@@ -1,4 +1,4 @@
-## CMMLU推理脚本
+## CMMLU推理脚本（待更新）
 本项目在[CMMLU评测数据集](https://github.com/haonan-li/CMMLU)上测试了相关模型效果，其中测试集包含11K个选择题，涵盖67个学科。
 
 接下来将介绍CMMLU数据集的预测方法
