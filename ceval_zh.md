@@ -27,7 +27,7 @@ python eval.py \
     --model_path ${model_path} \
     --cot False \
     --few_shot False \
-    --with_prompt True \
+    --with_prompt False\
     --constrained_decoding True \
     --temperature 0.2 \
     --n_times 1 \
