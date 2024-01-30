@@ -1,4 +1,4 @@
-## Inference Script for CMMLU（待更新）
+## Inference Script for CMMLU
 This project tested the performance of the relevant models on [the CMMLU benchmark](https://github.com/haonan-li/CMMLU) dataset. The test set consists of 11K multiple-choice questions covering 67 subjects.
 
 In the following, we will introduce the prediction method for the CMMLU dataset.
@@ -15,7 +15,7 @@ Move data to scripts/cmmlu directory of this project.
 Run the following script:
 
 ```bash
-model_path=path/to/chinese_llama2_or_alpaca2
+model_path=path/to/chinese_mixtral
 output_path=path/to/your_output_dir
 
 cd scripts/cmmlu
@@ -29,7 +29,7 @@ python eval.py \
 ```
 
 ### Arguments
-* model_path: Path to the model to be evaluated (the full Chinese-LLaMA-2 model or Chinese-Alpaca-2 model, not LoRA)
+* model_path: Path to the model to be evaluated (the full Chinese-Mixtral model or Chinese-Mixtral-Instruct model, not LoRA)
 
 * cot: Whether to use chain-of-thought
 
@@ -37,7 +37,7 @@ python eval.py \
 
 * ntrain: Specifies the number of few-shot demos when few_shot=True (5-shot: ntrain=5); When few_shot=False, this argument does not have any effect
 
-* with_prompt: Whether input to the model contains the instruction prompt for Alpaca-2 models
+* with_prompt: Whether input to the model contains the instruction prompt for mxitral-instruct models
 
 * constrained_decoding: Since the standard answer format for CMMLU is option 'A'/'B'/'C'/'D', we provide two methods for extracting answers from models' outputs:
 
@@ -48,7 +48,8 @@ python eval.py \
 * temperature: Temperature for decoding
 
 * n_times: The number of repeated evaluations. Folders will be generated under output_dir corresponding to the specified number of times
-
+* `load_in_4bit` : Loads the model in 4-bit quantization form
+* `use_flash_attention_2` : Use flash-attn2 to accelerate inference, otherwise use SDPA to accelerate.
 * output_dir: Output path of results
 
 * input_dicr: Path to the CMMLU data

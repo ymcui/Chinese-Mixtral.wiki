@@ -1,4 +1,4 @@
-## Inference Script for C-Eval（待更新）
+## Inference Script for C-Eval
 
 This project tested the performance of the relevant models on the [C-Eval benchmark](https://cevalbenchmark.com) dataset. The test set consists of 12.3K multiple-choice questions covering 52 subjects. 
 
@@ -16,7 +16,7 @@ Move `data` to `scripts/ceval` directory of this project.
 
 Run the following script:
 ```bash
-model_path=path/to/chinese_llama2_or_alpaca2
+model_path=path/to/chinese_mixtral
 output_path=path/to/your_output_dir
 
 cd scripts/ceval
@@ -36,7 +36,7 @@ python eval.py \
 
 #### Arguments
 
-* `model_path`: Path to the model to be evaluated (the **full** Chinese-LLaMA-2 model or Chinese-Alpaca-2 model, not LoRA)
+* `model_path`: Path to the model to be evaluated (the **full** Chinese-Mixtral model or Chinese-Mixtral-Instruct model, not LoRA)
 
 * `cot`: Whether to use chain-of-thought
 
@@ -44,7 +44,7 @@ python eval.py \
 
 * `ntrain`: Specifies the number of few-shot demos when `few_shot=True` (5-shot: `ntrain=5`); When `few_shot=False`, this argument does not have any effect
 
-* `with_prompt`: Whether input to the model contains the instruction prompt for Alpaca-2 models
+* `with_prompt`: Whether input to the model contains the instruction prompt for mixtral-instruct models
 
 * `constrained_decoding`: Since the standard answer format for C-Eval is option 'A'/'B'/'C'/'D', we provide two methods for extracting answers from models' outputs:
 
@@ -61,6 +61,8 @@ python eval.py \
 * `output_dir`: Output path of results
 
 * `do_test`: Whether to evaluate on the valid or test set: evaluate on the valid set when `do_test=False` and on the test set when `do_test=True`
+* `load_in_4bit` : Loads the model in 4-bit quantization form
+* `use_flash_attention_2` : Use flash-attn2 to accelerate inference, otherwise use SDPA to accelerate.
 
 
 ### Evaluation Output

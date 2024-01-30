@@ -1,4 +1,4 @@
-## CMMLU推理脚本（待更新）
+## CMMLU推理脚本
 本项目在[CMMLU评测数据集](https://github.com/haonan-li/CMMLU)上测试了相关模型效果，其中测试集包含11K个选择题，涵盖67个学科。
 
 接下来将介绍CMMLU数据集的预测方法
@@ -13,7 +13,7 @@ unzip cmmlu_v1_0_1.zip -d data
 运行以下脚本：
 
 ```bash
-model_path=path/to/chinese_llama2_or_alpaca2
+model_path=path/to/chinese_mixtral
 output_path=path/to/your_output_dir
 
 cd scripts/cmmlu
@@ -27,7 +27,7 @@ python eval.py \
 ```
 
 ### 参数说明
-* model_path：待评测模型所在目录（完整的Chinese-LLaMA-2或Chinese-Alpaca-2模型，非LoRA）
+* model_path：待评测模型所在目录（完整的Chinese-Mixtral或Chinese-Mixtral-Instruct模型，非LoRA）
 
 * cot：是否使用chain-of-thought
 
@@ -35,9 +35,9 @@ python eval.py \
 
 * ntrain：few_shot=True时，指定few-shot实例的数量（5-shot：ntrain=5）；few_shot=False时该项不起作用
 
-* with_prompt：模型输入是否包含针对Alpaca-2模型的指令模板
+* with_prompt：模型输入是否包含针对mixtral-instruct模型的指令模板
 
-* constrained_decoding：由于C-Eval评测的标准答案格式为选项'A'/'B'/'C'/'D'，所以我们提供了两种从模型生成内容中抽取答案的方案：
+* constrained_decoding：由于CMMLU评测的标准答案格式为选项'A'/'B'/'C'/'D'，所以我们提供了两种从模型生成内容中抽取答案的方案：
 
   * 当constrained_decoding=True，计算模型生成的第一个token分别为'A', 'B', 'C', 'D'的概率，选择其中概率最大的一个作为答案
 
@@ -46,7 +46,8 @@ python eval.py \
 * temperature：模型解码时的温度
 
 * n_times：指定评测的重复次数，将在output_dir下生成指定次数的文件夹
-
+* load_in_4bit：以4bit量化形式加载模型
+* use_flash_attention_2：使用flash-attn2加速推理，否则使用SDPA加速。
 * output_dir：指定评测结果的输出路径
 
 * input_dir: 指定评测数据的路径
