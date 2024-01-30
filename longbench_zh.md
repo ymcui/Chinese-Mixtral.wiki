@@ -1,4 +1,4 @@
-## LongBench推理脚本（待更新）
+## LongBench推理脚本
 
 [LongBench](https://github.com/THUDM/LongBench/)是一个多任务、中英双语、针对大语言模型**长文本理解能力**的评测基准，覆盖了多个长文本应用场景。本项目在LongBench上测试了相关模型效果。
 
