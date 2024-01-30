@@ -52,25 +52,16 @@ $ ./quantize chinese-mixtral-instruct/ggml-model-f16.gguf chinese-mixtral-instru
 
 
 ```bash
-#!/bin/bash
-
-# script to chat with Chinese-Mixtral-Instruct model
-# usage: ./chat.sh chinese-mixtral-instruct-gguf-model-path your-first-instruction
-
-MODEL_PATH=$1
-FIRST_INSTRUCTION=$2
-
-./main -m $MODEL_PATH \
--c 4096 -t 6 --temp 0.5 --repeat_penalty 1.1 -ngl 999 \
---color -i $HPARAMS --in-prefix ' [INST] ' --in-suffix ' [/INST]' \
--p "[INST] $FIRST_INSTRUCTION [/INST]" 
+./main -m $1 --color --interactive-first \
+-c 4096 -t 6 --temp 0.2 --repeat_penalty 1.1 -ngl 999 \
+--in-prefix ' [INST] ' --in-suffix ' [/INST]'
 ```
 
 使用以下命令启动聊天。
 
 ```bash
 $ chmod +x chat.sh
-$ ./chat.sh ggml-model-q4_0.gguf '请列举5条文明乘车的建议'
+$ ./chat.sh ggml-model-q4_0.gguf
 ```
 在提示符 `>` 之后输入你的prompt，`cmd/ctrl+c`中断输出，多行信息以`\`作为行尾。如需查看帮助和参数说明，请执行`./main -h`命令。
 

@@ -42,25 +42,16 @@ Since the Chinese-Mixtral-Instruct launched by this project uses the instruction
 - GPU Inference: if compiled with cuBLAS/Metal, specify the offload layers, e.g., `-ngl 40` means offloading 40 layers of model parameters to GPU
 
 ```bash
-#!/bin/bash
-
-# script to chat with Chinese-Mixtral-Instruct model
-# usage: ./chat.sh chinese-mixtral-instruct-gguf-model-path your-first-instruction
-
-MODEL_PATH=$1
-FIRST_INSTRUCTION=$2
-
-./main -m $MODEL_PATH \
--c 4096 -t 6 --temp 0.5 --repeat_penalty 1.1 -ngl 999 \
---color -i $HPARAMS --in-prefix ' [INST] ' --in-suffix ' [/INST]' \
--p "[INST] $FIRST_INSTRUCTION [/INST]" 
+./main -m $1 --color --interactive-first \
+-c 4096 -t 6 --temp 0.2 --repeat_penalty 1.1 -ngl 999 \
+--in-prefix ' [INST] ' --in-suffix ' [/INST]'
 ```
 
 Start chatting with the following command.
 
 ```bash
 $ chmod +x chat.sh
-$ ./chat.sh ggml-model-q4_0.gguf '请列举5条文明乘车的建议'
+$ ./chat.sh ggml-model-q4_0.gguf
 ```
 
 After the `>` prompt, enter your prompt. Use `cmd/ctrl+c` to interrupt output, and use `\` at the end of the line for multiline input. For help and parameter descriptions, execute the `./main -h` command. Here are some common parameters:
