@@ -1,6 +1,6 @@
-## Inference with text-generation-webui（待更新）
+## Inference with text-generation-webui
 
-A gradio web UI for running Large Language Models like LLaMA, llama.cpp and so on.
+A Gradio web UI for running large models (such as huggingface format, gguf format, etc.)
 
 ### Step 1: install text-generation-webui
 Text-generation-webui currently supports Windows/Linux/macOS/WSL systems. Refer to [webui installation](https://github.com/oobabooga/text-generation-webui#installation) for more details.
@@ -9,7 +9,7 @@ Text-generation-webui currently supports Windows/Linux/macOS/WSL systems. Refer 
 
 text-generation-webui currently supports huggingface and gguf models.
 #### huggingface format
-Copy the full weights of chinese-alpaca-2 to the text-generation-webui models folder, as shown below:
+Copy the full weights of Chinese-Mixtral-Instruct to the text-generation-webui models folder, as shown below:
 ```
 text-generation-webui
 └── models
@@ -33,7 +33,7 @@ text-generation-webui
     └── Chinese-Mixtral-Instruct-q4_k.gguf
 ```
 ### Step 3: Load the model and start the webui
-Run the following command to talk to chinese-alpaca-2.
+Run the following command to talk to Chinese-Mixtral-Instruct.
 ```bash
 python server.py
 ```
