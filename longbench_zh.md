@@ -7,10 +7,17 @@
 
 #### 环境配置
 
-按照官方的`requirements.txt`配置环境。相关文件已被复制到本项目的`scripts/longbench`目录下：
+按照官方的`requirements.txt`配置环境，相关依赖复制如下：
 
-```bash
-pip install -r scripts/longbench/requirements.txt
+```
+datasets
+tqdm
+rouge
+jieba
+fuzzywuzzy
+einops
+torch>=2.0.1
+transformers==4.37.2
 ```
 
 #### 数据准备

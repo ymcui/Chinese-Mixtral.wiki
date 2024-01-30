@@ -6,10 +6,17 @@
 
 #### Environment setup
 
-Set up the environment according to `requirements.txt`, which has been copied to `scripts/longbench`:
+Set up the environment according to `requirements.txt`, the related dependencies are reproduced as follows:
 
-```bash
-pip install -r scripts/longbench/requirements.txt
+```
+datasets
+tqdm
+rouge
+jieba
+fuzzywuzzy
+einops
+torch>=2.0.1
+transformers==4.37.2
 ```
 
 #### Dataset Preparation
@@ -19,6 +26,7 @@ The inference script will automatically download the dataset from 🤗 Datasets.
 ### Runing the Evaluation Script
 
 Run the following script:
+
 ```bash
 model_path=path/to/chinese_mixtral
 output_path=path/to/output_dir
@@ -51,8 +59,8 @@ python pred_mixtral.py \
   We suggest setting `--with_inst` to `false`.
 * `--gpus ${gpus}`：Specify GPUs with this argument, such as `0,1`.
 * `--e`：Predict on the LongBench-E dataset. See the official documentation for details of LongBench-E.
-* `load_in_4bit` : Loads the model in 4-bit quantization form
-* `use_flash_attention_2` : Use flash-attn2 to accelerate inference, otherwise use SDPA to accelerate.
+* `--load_in_4bit` : Loads the model in 4-bit quantization form
+* `--use_flash_attention_2` : Use flash-attn2 to accelerate inference, otherwise use SDPA to accelerate.
 
 
 
