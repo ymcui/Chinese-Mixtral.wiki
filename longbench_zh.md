@@ -36,7 +36,7 @@ with_inst="false"
 max_length=32256
 
 cd scripts/longbench
-python pred_mxitral.py \
+python pred_mixtral.py \
     --model_path ${model_path} \
     --predict_on ${data_class} \
     --output_dir ${output_dir} \
